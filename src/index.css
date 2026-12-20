@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090c12;
+    color: #f8fafc;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090c12;
+    color: #f8fafc;
+  }
+}
+
+@keyframes heroCinemaReveal {
+  0% {
+    opacity: 0.65;
+    transform: scale(1.05) translate(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate(0);
+  }
+}
+
+@keyframes heroCinemaDrift {
+  0% {
+    transform: scale(1) translate(0);
+  }
+  50% {
+    transform: scale(1.045) translate(-0.8%, 0.4%);
+  }
+  to {
+    transform: scale(1) translate(0);
+  }
+}
+
+@keyframes cinemaLightSweep {
+  0% {
+    opacity: 0;
+    transform: translate(-110%);
+  }
+  18% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translate(120%);
+  }
+}
+
+.cinema-photo-motion {
+  transform-origin: top;
+  will-change: transform, opacity;
+  animation:
+    1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards heroCinemaReveal,
+    18s ease-in-out 1.5s infinite heroCinemaDrift;
+}
+
+.cinema-photo-motion-subtle {
+  transform-origin: top;
+  will-change: transform;
+  animation: 22s ease-in-out infinite heroCinemaDrift;
+}
+
+.cinema-light-sweep {
+  will-change: transform, opacity;
+  animation: 11s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite cinemaLightSweep;
+}
+
+.futuristic-navy-grid {
+  background-image:
+    linear-gradient(90deg, #1e3a6e24 1px, #0000 1px),
+    linear-gradient(#1e3a6e24 1px, #0000 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cinema-photo-motion,
+  .cinema-photo-motion-subtle,
+  .cinema-light-sweep {
+    animation: none;
+  }
+}

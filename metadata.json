@@ -1,0 +1,6 @@
+{
+  "name": "Dra. Sara — Nutrição, Comportamento Alimentar & Bem-estar",
+  "description": "Acompanhamento nutricional personalizado, educação alimentar e psicologia do comportamento alimentar com a Dra. Sara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,11 +1,23 @@
-<div align="center">
+# Dra. Sara — Nutrição, Comportamento Alimentar & Bem-estar
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplicação web construída com React, Vite, Tailwind CSS e API serverless (`/api/chat`) para a Assistente Virtual.
 
-  <h1>Built with AI Studio</h2>
+## Como executar localmente
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+Configure a variável de ambiente `GEMINI_API_KEY` num ficheiro `.env` local (use `.env.example` como referência) para ativar a Assistente Virtual.
 
-</div>
+## Como publicar na Vercel
+
+1. Envie este projeto para um repositório no **GitHub**, **GitLab** ou **Bitbucket** (ou use a CLI `vercel`).
+2. Na **Vercel**, clique em **Add New → Project** e importe o repositório.
+   - O ficheiro `vercel.json` já define automaticamente `framework: vite`, `buildCommand: npm run build`, `outputDirectory: dist` e o routing correto para `/api/chat`.
+3. Em **Settings → Environment Variables**, adicione:
+   - `GEMINI_API_KEY`: a sua chave da Gemini API (necessária para a Assistente Virtual funcionar).
+4. Clique em **Deploy**.
+
+A função serverless em `api/chat.ts` será publicada automaticamente em `/api/chat`.
